@@ -1,0 +1,51 @@
+APLICACIÓN DE MONTÍCULOS EN EL ALGORITMO DE DIJKSTRA
+
+El algoritmo de Dijkstra es un algoritmo para encontrar el camino más corto desde un nodo origen a todos los demás nodos en un grafo con pesos no negativos. Los montículos mínimos (min-heaps) son crfuciales en la optimización de este algoritmo.
+
+Peincipales applicaciones:
+
+GESTIÓN DE NODOS POR VISITAR:
+En Dijkstra, mantenemos una cola de prioridad de nodos por visitar
+El montículo mínimo almacena pares (distancia, nodo)
+Siempre extraemos el nodo con la distancia más pequeña conocida
+
+OPTIMIZACIÓN DEL TIEMPO:
+Sin montículo: O(V²) donde V es el número de vértices
+Con montículo mínimo: O((V + E) log V) donde E es el número de aristas
+Esto representa una mejora significativa para grafos dispersos
+
+OPERACIONES PRINCIPALES:
+Insertar: Cuando descubrimos una nueva distancia a un nodo
+Eliminar mínimo: Para obtener el siguiente nodo a procesar
+Decrementar clave: Cuando encontramos un camino más corto a un nodo ya visitado
+
+IMPLEMENTACIÓN TÍPICA:
+
+   PriorityQueue<Node> minHeap = new PriorityQueue<>(Comparator.comparingInt(n -> n.distance));
+
+   while (!minHeap.isEmpty()) {
+       Node actual = minHeap.poll();  // eliminarMin()
+
+       for (Vecino vecino : actual.vecinos) {
+           int nuevaDistancia = actual.distance + vecino.peso;
+           if (nuevaDistancia < vecino.nodo.distance) {
+               // Actualizar distancia (operación de decrease-key)
+               minHeap.remove(vecino.nodo);  // En implementaciones eficientes
+               vecino.nodo.distance = nuevaDistancia;
+               minHeap.add(vecino.nodo);     // se optimiza esta operación
+           }
+       }
+   }
+
+VENTAJAS:
+
+Eficiencia: Las operaciones de inserción y eliminación son O(log n)
+Simplicidad: Fácil de implementar y entender
+Rendimiento: Mejor que usar una lista simple para grafos grandes
+
+LIMITACIONES:
+
+Algunas implementaciones no soportan eficientemente la operación "decrease-key"
+Para grafos muy densos, otras estructuras pueden ser más eficientes
+
+En resumen, los montículos mínimos son esenciales para hacer que el algoritmo de Dijkstra sea práctico para aplicaciones del mundo real como sistemas de navegación GPS y routing de redes.
